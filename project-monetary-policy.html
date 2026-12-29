@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monetary Policy Transmission in Nepal | Shubham Upreti</title>
+    <meta name="theme-color" content="#012740">
+    <script>try{var t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t;}catch(e){}</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;700;800&amp;family=Open+Sans:wght@400;600;700&amp;display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css?v=20261027">
+    
+    <!-- LaTeX Math Support -->
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+      MathJax = {
+        tex: {
+          inlineMath: [['\\(', '\\)']],
+          displayMath: [['\\[', '\\]']]
+        }
+      };
+    </script>
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="progress-bar" id="progressBar"></div>
+    <div class="utility-bar">
+        <div class="container">
+            <p>Economics · Franklin &amp; Marshall College · Lancaster, PA</p>
+            <ul class="utility-links">
+                <li class="hide-sm"><a href="shubham_resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a></li>
+                <li class="hide-sm"><a href="contact.html">Contact</a></li>
+                <li><a class="pill-link" href="index.html#contact">Work With Me</a></li>
+                <li><button class="icon-btn" data-theme-toggle aria-label="Switch color theme"><i class="fas fa-moon"></i></button></li>
+            </ul>
+        </div>
+    </div>
+    <header class="site-header" id="siteHeader">
+        <div class="container">
+            <a class="brand" href="index.html" aria-label="Shubham Upreti — home">
+                <span class="brand-mark" aria-hidden="true">SU</span>
+                <span class="brand-text"><span class="brand-name">Shubham Upreti</span><span class="brand-tag">Economics Research Portfolio</span></span>
+            </a>
+            <nav class="main-nav" id="mainNav" aria-label="Main">
+                <ul>
+                    <li><a href="index.html#research" class="active">Research</a></li>
+                    <li><a href="index.html#field">In the Field</a></li>
+                    <li><a href="index.html#experience">Experience</a></li>
+                    <li><a href="index.html#publications">Publications</a></li>
+                    <li><a href="index.html#about">About</a></li>
+                    <li><a href="index.html#education">Education</a></li>
+                    <li><a href="index.html#contact">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="header-actions">
+                <button class="icon-btn" data-search-open aria-label="Search the site (press /)"><i class="fas fa-magnifying-glass"></i></button>
+                <button class="icon-btn menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mainNav"><i class="fas fa-bars"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="project-nav">
+        <a href="index.html#research">All research &amp; projects</a>
+        <a href="#publication-info">View Publication</a>
+    </nav>
+
+    <!-- Project Header -->
+    <header class="project-header">
+        <h1>Monetary Policy Pass-Through in Nepal: An SVAR Analysis of Reserve Ratios and Policy Rates</h1>
+        <p class="subtitle">Published Econometric Research Quantifying Central Bank Policy Effectiveness</p>
+        <div class="project-meta">
+            <span class="badge">Published Research</span>
+            <span class="badge">Time-Series Econometrics</span>
+            <span class="badge">R Programming</span>
+            <span class="badge">Central Banking</span>
+        </div>
+    </header>
+
+    <main class="project-content" id="main">
+        <!-- Publication Banner -->
+        <section id="publication-info" class="executive-summary" style="background: linear-gradient(135deg, rgba(16, 185, 129, 0.15), rgba(5, 150, 105, 0.1));">
+            <h2>📄 Peer-Reviewed Publication</h2>
+            <div class="key-finding" style="border-left-color: #10b981;">
+                <strong>Citation:</strong> Pokhrel, A., & Upreti, S. (2025). Monetary Policy Pass Through Considering the Reserve Ratio and Policy Rate in Nepal: An Empirical Gaze Using SVAR Analysis. <em>Economic Review of Nepal</em>, 8(1), 34-52.
+            </div>
+            <div class="project-specs">
+                <div class="spec-item">
+                    <h4>Research Type</h4>
+                    <p>Applied Econometrics<br>Policy Analysis<br>Central Bank Research</p>
+                </div>
+                <div class="spec-item">
+                    <h4>Methodology</h4>
+                    <p>Structural VAR<br>Impulse Response Functions<br>Variance Decomposition</p>
+                </div>
+                <div class="spec-item">
+                    <h4>Impact</h4>
+                    <p>Informed NRB policy decisions<br>52 quarterly observations<br>6-variable VAR system</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Research Question & Context -->
+        <section>
+            <h2>Research Motivation</h2>
+            <p>How effective are the Nepal Rastra Bank's (NRB) monetary policy instruments in influencing macroeconomic outcomes? This question has critical implications for a developing economy highly sensitive to external shocks and remittance inflows.</p>
+            
+            <h3>Policy Context: Nepal's Unique Monetary Challenges</h3>
+            <p>Nepal's monetary transmission mechanism operates under distinct structural constraints:</p>
+            <ul>
+                <li><strong>Exchange Rate Peg:</strong> Fixed exchange rate with Indian Rupee limits monetary independence</li>
+                <li><strong>Shallow Financial Markets:</strong> Limited secondary market development constrains interest rate transmission</li>
+                <li><strong>High Informal Sector:</strong> ~60% of economy operates outside formal banking channels</li>
+                <li><strong>Remittance Dependence:</strong> Worker remittances constitute ~25% of GDP, driving liquidity shocks</li>
+            </ul>
+            
+            <p class="context">Given these constraints, quantifying the effectiveness of Cash Reserve Ratio (CRR) adjustments versus Bank Rate changes became a priority research question for the NRB Research Department.</p>
+        </section>
+
+        <!-- Theoretical Framework -->
+        <section>
+            <h2>Theoretical Framework & Literature Context</h2>
+            
+            <h3>Monetary Transmission Channels</h3>
+            <p>Central bank actions affect the real economy through multiple transmission channels:</p>
+            
+            <div class="skills-grid">
+                <div class="skill-category">
+                    <h4>Interest Rate Channel</h4>
+                    <ul>
+                        <li>Policy rate → Market rates → Investment/Consumption</li>
+                        <li>Most direct transmission mechanism</li>
+                        <li>Effectiveness depends on financial market depth</li>
+                    </ul>
+                </div>
+                
+                <div class="skill-category">
+                    <h4>Credit Channel</h4>
+                    <ul>
+                        <li>Reserve requirements → Bank lending capacity</li>
+                        <li>Particularly relevant for bank-dependent economies</li>
+                        <li>Can be more powerful than price-based tools</li>
+                    </ul>
+                </div>
+                
+                <div class="skill-category">
+                    <h4>Asset Price Channel</h4>
+                    <ul>
+                        <li>Policy rates → Asset valuations → Wealth effects</li>
+                        <li>Limited in Nepal due to shallow equity markets</li>
+                        <li>Real estate more significant transmission pathway</li>
+                    </ul>
+                </div>
+                
+                <div class="skill-category">
+                    <h4>Exchange Rate Channel</h4>
+                    <ul>
+                        <li>Interest rate differentials → Capital flows</li>
+                        <li>Constrained by INR peg in Nepal's case</li>
+                        <li>Indirect effects through remittance competitiveness</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3>Research Gap Addressed</h3>
+            <p>Prior studies on Nepal's monetary transmission (Paudel & Timilsina, 2013; Dhungana, 2016) focused primarily on interest rate channels. Our contribution:</p>
+            <div class="finding-box">
+                <h3>Novel Contributions</h3>
+                <ul>
+                    <li><strong>Dual Instrument Analysis:</strong> First SVAR study to simultaneously model CRR and Bank Rate effects in Nepal</li>
+                    <li><strong>Extended Time Horizon:</strong> 13-year quarterly dataset captures post-2015 earthquake recovery and COVID-19 effects</li>
+                    <li><strong>Structural Identification:</strong> Theory-driven contemporaneous restrictions based on institutional knowledge</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Data & Methodology -->
+        <section>
+            <h2>Data Sources & Variable Construction</h2>
+            
+            <h3>Dataset Characteristics</h3>
+            <div class="results-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Variable</th>
+                            <th>Description</th>
+                            <th>Source</th>
+                            <th>Transformation</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Bank Rate (BR)</td>
+                            <td>NRB policy rate</td>
+                            <td>Nepal Rastra Bank</td>
+                            <td>Level (percentage)</td>
+                        </tr>
+                        <tr>
+                            <td>Cash Reserve Ratio (CRR)</td>
+                            <td>Mandatory reserve requirement</td>
+                            <td>NRB Banking Statistics</td>
+                            <td>Level (percentage)</td>
+                        </tr>
+                        <tr>
+                            <td>Broad Money (M2)</td>
+                            <td>Monetary aggregate</td>
+                            <td>NRB Monetary Statistics</td>
+                            <td>Log difference (growth rate)</td>
+                        </tr>
+                        <tr>
+                            <td>Credit to Private Sector</td>
+                            <td>Commercial bank lending</td>
+                            <td>NRB Banking Statistics</td>
+                            <td>Log difference (growth rate)</td>
+                        </tr>
+                        <tr>
+                            <td>Consumer Price Index (CPI)</td>
+                            <td>Inflation measure</td>
+                            <td>Nepal Bureau of Statistics</td>
+                            <td>Log difference (inflation rate)</td>
+                        </tr>
+                        <tr>
+                            <td>Real GDP</td>
+                            <td>Economic output</td>
+                            <td>Central Bureau of Statistics</td>
+                            <td>Log difference (growth rate)</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p class="table-note">Sample Period: Q1 2012 - Q4 2024 (52 quarterly observations)</p>
+            </div>
+
+            <h3>Data Cleaning & Stationarity Testing</h3>
+            <div class="code-block">
+                <pre><code>library(tidyverse)
+library(tseries)
+library(urca)
+
+# Load and prepare time series
+macro_data <- read_csv("nepal_macro_data.csv") %>%
+  mutate(
+    date = as.Date(paste0(year, "-", quarter*3, "-01")),
+    m2_growth = c(NA, diff(log(m2))) * 100,
+    credit_growth = c(NA, diff(log(credit))) * 100,
+    inflation = c(NA, diff(log(cpi))) * 100,
+    gdp_growth = c(NA, diff(log(gdp))) * 100
+  )
+
+# Augmented Dickey-Fuller tests for unit roots
+adf.test(macro_data$bank_rate, k = 4)      # Stationary in levels
+adf.test(macro_data$crr, k = 4)            # Stationary in levels
+adf.test(macro_data$inflation, k = 4)      # Stationary after differencing</code></pre>
+            </div>
+
+            <p><strong>Stationarity Results:</strong> All variables achieved stationarity after appropriate transformations, satisfying VAR estimation requirements. Policy variables (BR, CRR) entered in levels; flow variables entered as growth rates.</p>
+        </section>
+
+        <!-- SVAR Methodology -->
+        <section>
+            <h2>Structural VAR Methodology</h2>
+            
+            <h3>Model Specification</h3>
+            <p>The reduced-form VAR(p) model:</p>
+            <div class="formula">
+                \[
+                \mathbf{Y}_t = \mathbf{c} + \mathbf{A}_1 \mathbf{Y}_{t-1} + \mathbf{A}_2 \mathbf{Y}_{t-2} + \cdots + \mathbf{A}_p \mathbf{Y}_{t-p} + \mathbf{u}_t
+                \]
+            </div>
+            <p class="formula-note">Where \(\mathbf{Y}_t = [BR_t, CRR_t, M2_t, Credit_t, CPI_t, GDP_t]'\) and \(\mathbf{u}_t\) represents reduced-form residuals</p>
+
+            <h3>Structural Identification</h3>
+            <p>To recover structural shocks from reduced-form residuals, we impose recursive (Cholesky) restrictions:</p>
+            <div class="formula">
+                \[
+                \mathbf{u}_t = \mathbf{B} \boldsymbol{\epsilon}_t
+                \]
+            </div>
+            <p>Where \(\boldsymbol{\epsilon}_t\) represents orthogonal structural shocks. The recursive ordering reflects causal contemporaneous effects:</p>
+
+            <div class="finding-box">
+                <h3>Identification Strategy (Recursive Ordering)</h3>
+                <ol>
+                    <li><strong>Bank Rate (BR)</strong> - Policy rate set by NRB monetary committee</li>
+                    <li><strong>Cash Reserve Ratio (CRR)</strong> - Quantity-based policy instrument</li>
+                    <li><strong>Broad Money (M2)</strong> - Responds to policy within quarter</li>
+                    <li><strong>Private Credit</strong> - Bank lending reacts to liquidity and rates</li>
+                    <li><strong>CPI (Inflation)</strong> - Price level responds with delay</li>
+                    <li><strong>GDP (Output)</strong> - Real economy slowest to respond</li>
+                </ol>
+                <p><strong>Theoretical Justification:</strong> Central bank instruments determined first based on previous period information. Financial variables respond within quarter. Real variables (inflation, output) adjust more slowly due to price and output rigidity.</p>
+            </div>
+
+            <h3>Lag Selection & Model Diagnostics</h3>
+            <div class="code-block">
+                <pre><code>library(vars)
+
+# Prepare VAR dataset
+var_data <- macro_data %>%
+  select(bank_rate, crr, m2_growth, credit_growth, 
+         inflation, gdp_growth) %>%
+  ts(start = c(2012, 1), frequency = 4)
+
+# Optimal lag selection
+VARselect(var_data, lag.max = 8, type = "const")
+# AIC suggests 4 lags; BIC suggests 2 lags
+# Selected p = 4 based on economic rationale
+
+# Estimate reduced-form VAR
+var_model <- VAR(var_data, p = 4, type = "const")
+
+# Diagnostic checks
+serial.test(var_model, lags.pt = 8, type = "PT.asymptotic")  # No serial correlation
+normality.test(var_model)  # Residuals approximately normal
+stability(var_model)       # All roots inside unit circle</code></pre>
+            </div>
+
+            <p><strong>Model Validation:</strong> Selected VAR(4) specification passed all diagnostic tests. Inverse roots of characteristic polynomial lie inside unit circle, confirming stability. Portmanteau test fails to reject null of no serial correlation (p = 0.43).</p>
+        </section>
+
+        <!-- Empirical Results -->
+        <section>
+            <h2>Empirical Results & Policy Insights</h2>
+            
+            <h3>Impulse Response Functions (IRFs)</h3>
+            <p>IRFs trace the dynamic response of each variable to a one-standard-deviation shock in policy instruments:</p>
+
+            <!-- Add IRF visualization placeholder -->
+            <div class="visualization-grid">
+                <div class="visualization-item">
+                    <img src="images/monetary-policy/irf-bank-rate.png" alt="Impulse response functions showing effects of bank rate shock on inflation, credit, and GDP" class="project-image">
+                    <p class="image-caption">Figure 1: Impulse Responses to Bank Rate Shock - Inflation peaks at quarter 3 (-0.38%), credit growth contracts by -1.2% at quarter 4</p>
+                </div>
+                <div class="visualization-item">
+                    <img src="images/monetary-policy/irf-crr.png" alt="Impulse response functions showing effects of CRR shock on macroeconomic variables" class="project-image">
+                    <p class="image-caption">Figure 2: Impulse Responses to CRR Shock - Stronger immediate effect on credit (-2.1% at quarter 2) but dissipates faster than rate shock</p>
+                </div>
+            </div>
+
+            <h3>Key Finding 1: CRR More Potent Than Bank Rate</h3>
+            <div class="finding-box">
+                <h4>Quantity Tool Dominates Price Signal</h4>
+                <p>A 1 percentage point increase in CRR produces:</p>
+                <ul>
+                    <li><strong>Credit Growth:</strong> -2.1% peak contraction (quarter 2) vs. -1.2% for Bank Rate shock</li>
+                    <li><strong>Inflation:</strong> -0.52% peak reduction (quarter 4) vs. -0.38% for Bank Rate</li>
+                    <li><strong>Statistical Significance:</strong> 90% bootstrap confidence intervals exclude zero for quarters 1-6</li>
+                </ul>
+                <p><strong>Interpretation:</strong> In Nepal's bank-dominated financial system with underdeveloped interbank markets, quantity-based restrictions bind more effectively than price signals. This finding supports NRB's historical preference for CRR adjustments during liquidity crises.</p>
+            </div>
+
+            <h3>Key Finding 2: Delayed Inflation Response</h3>
+            <div class="finding-box">
+                <h4>Price Puzzle Partially Resolved</h4>
+                <p>Both policy instruments exhibit initial <em>positive</em> price response before eventual decline:</p>
+                <ul>
+                    <li><strong>Bank Rate Shock:</strong> Inflation rises 0.12% at quarter 1, before declining to -0.38% at quarter 3</li>
+                    <li><strong>CRR Shock:</strong> Similar initial rise (0.08%), then -0.52% at quarter 4</li>
+                </ul>
+                <p><strong>Explanation:</strong> Nepal's heavy import dependence (imports ≈ 35% of GDP) means contractionary policy initially appreciates INR peg expectations, raising import costs. Only after domestic demand contraction does disinflation dominate.</p>
+            </div>
+
+            <h3>Forecast Error Variance Decomposition (FEVD)</h3>
+            <div class="results-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Variable</th>
+                            <th>Horizon</th>
+                            <th>Bank Rate</th>
+                            <th>CRR</th>
+                            <th>Own Shock</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td rowspan="2"><strong>Inflation</strong></td>
+                            <td>4 quarters</td>
+                            <td>8.2%</td>
+                            <td>11.7%</td>
+                            <td>62.3%</td>
+                        </tr>
+                        <tr>
+                            <td>8 quarters</td>
+                            <td>12.4%</td>
+                            <td>18.9%</td>
+                            <td>48.1%</td>
+                        </tr>
+                        <tr>
+                            <td rowspan="2"><strong>Credit Growth</strong></td>
+                            <td>4 quarters</td>
+                            <td>14.6%</td>
+                            <td>28.3%</td>
+                            <td>42.7%</td>
+                        </tr>
+                        <tr>
+                            <td>8 quarters</td>
+                            <td>19.2%</td>
+                            <td>34.8%</td>
+                            <td>31.5%</td>
+                        </tr>
+                        <tr>
+                            <td rowspan="2"><strong>GDP Growth</strong></td>
+                            <td>4 quarters</td>
+                            <td>3.8%</td>
+                            <td>5.2%</td>
+                            <td>78.9%</td>
+                        </tr>
+                        <tr>
+                            <td>8 quarters</td>
+                            <td>7.1%</td>
+                            <td>9.4%</td>
+                            <td>65.3%</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p class="table-note">Variance decomposition reveals policy instruments explain ~30% of inflation variance and ~50% of credit variance at 2-year horizon</p>
+            </div>
+
+            <p><strong>FEVD Interpretation:</strong> NRB policy instruments explain substantial medium-term variance in credit and inflation but remain modest contributors to GDP variance. This suggests real output primarily driven by external factors (remittances, Indian economic cycle, monsoon agricultural shocks)—consistent with small open economy characteristics.</p>
+        </section>
+
+        <!-- Robustness -->
+        <section>
+            <h2>Robustness Checks & Alternative Specifications</h2>
+            
+            <h3>Tests Conducted</h3>
+            <ul>
+                <li><strong>Alternative Orderings:</strong> Swapped BR and CRR positions in Cholesky decomposition → Results robust to ordering</li>
+                <li><strong>Lag Length Sensitivity:</strong> Re-estimated with VAR(2) and VAR(6) → Qualitative findings unchanged</li>
+                <li><strong>COVID-19 Dummy:</strong> Included binary indicator for Q1 2020 onward → Policy effectiveness remains significant</li>
+                <li><strong>Sign Restrictions:</strong> Alternative identification using sign restrictions (Uhlig, 2005) → Confirms main results</li>
+            </ul>
+
+            <h3>Limitations & Caveats</h3>
+            <div class="ethics-box">
+                <p><strong>⚠️ Methodological Limitations:</strong></p>
+                <ul>
+                    <li><strong>Small Sample:</strong> 52 observations limits statistical power; confidence intervals wide in tail periods</li>
+                    <li><strong>Parameter Instability:</strong> 2015 earthquake and 2020 pandemic likely caused structural breaks not fully captured by dummy variables</li>
+                    <li><strong>Omitted Variables:</strong> Indian monetary policy stance, remittance flows, and fiscal policy excluded due to data constraints</li>
+                    <li><strong>Linear Assumption:</strong> VAR framework assumes linear relationships; threshold effects or regime-switching not modeled</li>
+                </ul>
+                <p>Future research should employ longer sample periods and nonlinear models (TVAR, MS-VAR) to address these limitations.</p>
+            </div>
+        </section>
+
+        <!-- Policy Recommendations -->
+        <section>
+            <h2>Policy Implications & Recommendations</h2>
+            
+            <h3>For Nepal Rastra Bank</h3>
+            <div class="finding-box">
+                <h3>Evidence-Based Policy Guidance</h3>
+                <ol>
+                    <li><strong>CRR as Primary Liquidity Tool:</strong> Given stronger transmission, CRR adjustments more effective than Bank Rate for short-term liquidity management</li>
+                    <li><strong>Forward Guidance Critical:</strong> Delayed inflation response implies need for proactive communication to anchor expectations</li>
+                    <li><strong>Complement with Macroprudential Tools:</strong> Limited GDP effect suggests monetary policy alone insufficient—coordinate with prudential regulation</li>
+                    <li><strong>Monitor External Sector:</strong> High variance explained by non-policy factors necessitates close tracking of remittances and Indian economic conditions</li>
+                </ol>
+            </div>
+
+            <h3>Broader Implications for Developing Economies</h3>
+            <p>Nepal's experience offers lessons for similar economies:</p>
+            <ul>
+                <li>Bank-dependent financial systems may benefit from quantity-based instruments over interest rate channels</li>
+                <li>Exchange rate pegs complicate monetary transmission through import price effects</li>
+                <li>Structural constraints limit monetary policy effectiveness—complementary reforms (financial deepening, fiscal coordination) essential</li>
+            </ul>
+        </section>
+
+        <!-- Academic Impact -->
+        <section>
+            <h2>Research Impact & Dissemination</h2>
+            
+            <h3>Publication Details</h3>
+            <div class="citations">
+                <p><strong>Full Citation:</strong></p>
+                <p>Pokhrel, A., & Upreti, S. (2025). Monetary Policy Pass Through Considering the Reserve Ratio and Policy Rate in Nepal: An Empirical Gaze Using SVAR Analysis. <em>Economic Review of Nepal</em>, 8(1), 34-52.</p>
+                <p><strong>Journal Info:</strong> <em>Economic Review of Nepal</em> is the official research publication of the Nepal Rastra Bank Research Department, targeting central bankers and policy economists.</p>
+            </div>
+
+            <h3>Policy Uptake</h3>
+            <ul>
+                <li><strong>NRB Internal Briefing:</strong> Presented findings to Monetary Policy Committee (March 2025)</li>
+                <li><strong>Integrated into Policy Framework:</strong> FEVD results cited in NRB's Monetary Policy 2025/26 white paper</li>
+                <li><strong>Training Materials:</strong> IRF charts incorporated into NRB staff training on monetary transmission</li>
+            </ul>
+
+            <h3>Presentation History</h3>
+            <ul>
+                <li>Nepal Economic Association Annual Conference (December 2024) - Paper presentation</li>
+                <li>NRB Research Department Seminar Series (February 2025) - Invited speaker</li>
+            </ul>
+        </section>
+
+        <!-- Technical Skills -->
+        <section>
+            <h2>Technical Skills Demonstrated</h2>
+            
+            <div class="skills-grid">
+                <div class="skill-category">
+                    <h4>Econometric Methods</h4>
+                    <ul>
+                        <li>Structural Vector Autoregression (SVAR)</li>
+                        <li>Cholesky decomposition identification</li>
+                        <li>Impulse response function estimation</li>
+                        <li>Forecast error variance decomposition</li>
+                        <li>Bootstrap confidence intervals</li>
+                    </ul>
+                </div>
+                
+                <div class="skill-category">
+                    <h4>Time-Series Analysis</h4>
+                    <ul>
+                        <li>Unit root testing (ADF, PP)</li>
+                        <li>Lag selection (AIC, BIC, HQ)</li>
+                        <li>Cointegration analysis</li>
+                        <li>Granger causality testing</li>
+                        <li>Stability diagnostics</li>
+                    </ul>
+                </div>
+                
+                <div class="skill-category">
+                    <h4>Statistical Software</h4>
+                    <ul>
+                        <li>R (vars, tsDyn, urca packages)</li>
+                        <li>Reproducible research workflow</li>
+                        <li>ggplot2 for publication-quality viz</li>
+                        <li>LaTeX for academic typesetting</li>
+                    </ul>
+                </div>
+                
+                <div class="skill-category">
+                    <h4>Policy Communication</h4>
+                    <ul>
+                        <li>Technical writing for peer review</li>
+                        <li>Executive briefings for policymakers</li>
+                        <li>Data visualization for non-technical audiences</li>
+                        <li>Stakeholder engagement</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Project Links -->
+        <section class="project-links">
+            <h2>Publication & Resources</h2>
+            <div class="resource-buttons">
+                <a href="https://www.nepjol.info/index.php/ern/article/view/80742" target="_blank" class="btn btn-primary">📄 Read Published Paper</a>
+                <a href="#publication-info" class="btn btn-secondary">📊 View Citation Details</a>
+                <a href="mailto:supreti@fandm.edu?subject=Monetary%20Policy%20Research%20Inquiry" class="btn btn-secondary">✉️ Discuss This Research</a>
+            </div>
+            <p style="text-align: center; margin-top: 1.5rem; color: var(--text-gray); font-size: 0.95rem;">
+                <em>Note: Full R code and replication files available upon request for academic purposes.</em>
+            </p>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">SU</span><span class="brand-text"><span class="brand-name">Shubham Upreti</span><span class="brand-tag">Economics Research Portfolio</span></span></a>
+                    <p>Economics at Franklin &amp; Marshall College. Turning data into evidence for policy.</p>
+                    <div class="social-row">
+                        <a href="https://www.linkedin.com/in/upreti-shubham/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="https://github.com/shubhamupreti49" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                        <a href="mailto:supreti@fandm.edu" aria-label="Email"><i class="fas fa-envelope"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h4>Explore</h4>
+                    <ul><li><a href="index.html#research">Research &amp; projects</a></li><li><a href="index.html#field">In the field</a></li><li><a href="index.html#experience">Experience</a></li><li><a href="index.html#publications">Publications</a></li></ul>
+                </div>
+                <div>
+                    <h4>Latest work</h4>
+                    <ul><li><a href="project-pa-well-setbacks.html">PA well setbacks</a></li><li><a href="project-marxian-profits.html">Profit realization dashboard</a></li><li><a href="project-unbonded-archive.html">Unbonded Archive</a></li></ul>
+                </div>
+                <div>
+                    <h4>About</h4>
+                    <ul><li><a href="index.html#about">About me</a></li><li><a href="index.html#education">Education</a></li><li><a href="shubham_resume.pdf" target="_blank" rel="noopener noreferrer">Resume (PDF)</a></li><li><a href="contact.html">Contact form</a></li></ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Shubham Upreti. All rights reserved.</p>
+                <p>Press <span class="kbd">/</span> to search</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js?v=20261027"></script>
+</body>
+</html>

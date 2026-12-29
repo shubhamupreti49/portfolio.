@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Institutional Economics Research Assistant - Shubham Upreti</title>
+    <meta name="theme-color" content="#012740">
+    <script>try{var t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t;}catch(e){}</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;700;800&amp;family=Open+Sans:wght@400;600;700&amp;display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css?v=20261027">
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="progress-bar" id="progressBar"></div>
+    <div class="utility-bar">
+        <div class="container">
+            <p>Economics · Franklin &amp; Marshall College · Lancaster, PA</p>
+            <ul class="utility-links">
+                <li class="hide-sm"><a href="shubham_resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a></li>
+                <li class="hide-sm"><a href="contact.html">Contact</a></li>
+                <li><a class="pill-link" href="index.html#contact">Work With Me</a></li>
+                <li><button class="icon-btn" data-theme-toggle aria-label="Switch color theme"><i class="fas fa-moon"></i></button></li>
+            </ul>
+        </div>
+    </div>
+    <header class="site-header" id="siteHeader">
+        <div class="container">
+            <a class="brand" href="index.html" aria-label="Shubham Upreti — home">
+                <span class="brand-mark" aria-hidden="true">SU</span>
+                <span class="brand-text"><span class="brand-name">Shubham Upreti</span><span class="brand-tag">Economics Research Portfolio</span></span>
+            </a>
+            <nav class="main-nav" id="mainNav" aria-label="Main">
+                <ul>
+                    <li><a href="index.html#research">Research</a></li>
+                    <li><a href="index.html#field">In the Field</a></li>
+                    <li><a href="index.html#experience" class="active">Experience</a></li>
+                    <li><a href="index.html#publications">Publications</a></li>
+                    <li><a href="index.html#about">About</a></li>
+                    <li><a href="index.html#education">Education</a></li>
+                    <li><a href="index.html#contact">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="header-actions">
+                <button class="icon-btn" data-search-open aria-label="Search the site (press /)"><i class="fas fa-magnifying-glass"></i></button>
+                <button class="icon-btn menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mainNav"><i class="fas fa-bars"></i></button>
+            </div>
+        </div>
+    </header>
+
+
+    <main id="main">
+    <section class="detail-page">
+        <div style="max-width: 1200px; margin: 0 auto; padding: 2rem;">
+            <a href="index.html#experience" class="back-button">
+                <i class="fas fa-arrow-left"></i> Back to Portfolio
+            </a>
+
+            <div class="detail-header">
+                <h1>Institutional Economics Research Assistant</h1>
+                <p style="font-size: 1.3rem; margin-top: 0.5rem;">Franklin &amp; Marshall College — with Prof. David Brennan</p>
+                <div class="detail-meta">
+                    <div class="detail-meta-item">
+                        <i class="fas fa-calendar"></i>
+                        <span>May 2025 – Present</span>
+                    </div>
+                    <div class="detail-meta-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Lancaster, PA (Onsite)</span>
+                    </div>
+                    <div class="detail-meta-item">
+                        <i class="fas fa-book"></i>
+                        <span>Target: Cambridge Journal of Economics</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="detail-content">
+                <h2>Overview</h2>
+                <p>I support Professor David Brennan's research applying Marxian and Kaleckian profit frameworks to the U.S. economy — a paper now being revised for submission to the <em>Cambridge Journal of Economics</em>. My central contribution is an interactive data layer that lets readers explore the paper's empirical backbone rather than read it off static tables.</p>
+
+                <div class="highlight-box">
+                    <strong>Signature deliverable:</strong> An R Shiny dashboard visualizing 61 years (1964–2024) of quarterly U.S. macroeconomic data — GDP components and capital/profit-share series — built independently so readers can immerse themselves in the evidence behind the argument.
+                </div>
+
+                <h2>What I Do</h2>
+
+                <h3>1. Interactive Data Visualization</h3>
+                <ul>
+                    <li>Designed and built, independently, an Excel-backed R Shiny dashboard spanning 61 years (1964–2024) of quarterly U.S. macro data</li>
+                    <li>Visualized GDP components and capital/profit-share series to make the paper's institutional argument tangible and explorable</li>
+                    <li>Engineered the underlying data pipeline in SQL and R</li>
+                </ul>
+
+                <h3>2. Theoretical &amp; Literature Support</h3>
+                <ul>
+                    <li>Conducting literature review and theoretical analysis of Marxian and Kaleckian profit frameworks</li>
+                    <li>Helping strengthen the paper's empirical grounding ahead of journal submission</li>
+                </ul>
+
+                <div class="code-block">
+                    <code># R Shiny dashboard — reactive macro explorer (illustrative)<br>
+library(shiny)<br>
+library(tidyverse)<br><br>
+server &lt;- function(input, output) {<br>
+&nbsp;&nbsp;output$profit_share &lt;- renderPlot({<br>
+&nbsp;&nbsp;&nbsp;&nbsp;macro %&gt;% filter(year &gt;= input$range[1], year &lt;= input$range[2]) %&gt;%<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ggplot(aes(quarter, profit_share)) + geom_line()<br>
+&nbsp;&nbsp;})<br>
+}</code>
+                </div>
+
+                <h2>Methods &amp; Tools</h2>
+                <div class="tech-stack">
+                    <span class="tech-badge">R Shiny</span>
+                    <span class="tech-badge">R / tidyverse</span>
+                    <span class="tech-badge">SQL</span>
+                    <span class="tech-badge">Time-Series Macro Data</span>
+                    <span class="tech-badge">Data Visualization</span>
+                    <span class="tech-badge">Heterodox / Institutional Theory</span>
+                </div>
+
+                <h2>Why It Matters</h2>
+                <p>This role sharpened two things at once: the software craft to build research-grade interactive tools, and the economic literacy to know which series actually carry an institutional argument. It is a direct bridge between my data-visualization work and serious economic theory.</p>
+            </div>
+        </div>
+    </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">SU</span><span class="brand-text"><span class="brand-name">Shubham Upreti</span><span class="brand-tag">Economics Research Portfolio</span></span></a>
+                    <p>Economics at Franklin &amp; Marshall College. Turning data into evidence for policy.</p>
+                    <div class="social-row">
+                        <a href="https://www.linkedin.com/in/upreti-shubham/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="https://github.com/shubhamupreti49" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                        <a href="mailto:supreti@fandm.edu" aria-label="Email"><i class="fas fa-envelope"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h4>Explore</h4>
+                    <ul><li><a href="index.html#research">Research &amp; projects</a></li><li><a href="index.html#field">In the field</a></li><li><a href="index.html#experience">Experience</a></li><li><a href="index.html#publications">Publications</a></li></ul>
+                </div>
+                <div>
+                    <h4>Latest work</h4>
+                    <ul><li><a href="project-pa-well-setbacks.html">PA well setbacks</a></li><li><a href="project-marxian-profits.html">Profit realization dashboard</a></li><li><a href="project-unbonded-archive.html">Unbonded Archive</a></li></ul>
+                </div>
+                <div>
+                    <h4>About</h4>
+                    <ul><li><a href="index.html#about">About me</a></li><li><a href="index.html#education">Education</a></li><li><a href="shubham_resume.pdf" target="_blank" rel="noopener noreferrer">Resume (PDF)</a></li><li><a href="contact.html">Contact form</a></li></ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Shubham Upreti. All rights reserved.</p>
+                <p>Press <span class="kbd">/</span> to search</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js?v=20261027"></script>
+</body>
+</html>
